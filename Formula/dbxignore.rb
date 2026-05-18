@@ -2,19 +2,19 @@ class Dbxignore < Formula
   desc "Hierarchical .dropboxignore files for Dropbox"
   homepage "https://github.com/kiloscheffer/dbxignore"
   license "MIT"
-  version "1.0.2"
+  version "1.0.3"
 
   on_macos do
     on_arm do
-      url "https://github.com/kiloscheffer/dbxignore/releases/download/v1.0.2/dbxignore"
-      sha256 "3fc3b54660b85106681782f012e3136a5926e28f8807b9f81d4a03fef35e73de"
+      url "https://github.com/kiloscheffer/dbxignore/releases/download/v1.0.3/dbxignore"
+      sha256 "50af66fde975d6301a15ff8692d81171e073fe48b074d97ee6e0934ff3d397f6"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/kiloscheffer/dbxignore/releases/download/v1.0.2/dbxignore-linux-x86_64.tar.gz"
-      sha256 "ce6910b6608e7e12df371f18fdd556bf56aaafaadfed71b52495a86263b02265"
+      url "https://github.com/kiloscheffer/dbxignore/releases/download/v1.0.3/dbxignore-linux-x86_64.tar.gz"
+      sha256 "897583a32102606f8a6d28ceab40b0b553037207aca041503ba776d421462cce"
     end
   end
 
@@ -36,6 +36,6 @@ class Dbxignore < Formula
   end
 
   test do
-    assert_match "1.0.2", shell_output("#{bin}/dbxignore --version")
+    assert_match "1.0.3", shell_output("#{bin}/dbxignore --version")
   end
 end
