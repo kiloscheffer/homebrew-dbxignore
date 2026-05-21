@@ -6,8 +6,8 @@ class Dbxignore < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/kiloscheffer/dbxignore/releases/download/v1.0.3/dbxignore"
-      sha256 "50af66fde975d6301a15ff8692d81171e073fe48b074d97ee6e0934ff3d397f6"
+      url "https://github.com/kiloscheffer/dbxignore/releases/download/v1.0.4/dbxignore-macos-arm64.tar.gz"
+      sha256 "7bf6085977a2a786e2afadac0a0e6e1efb9b0ede41736f43acd479a753f26f0d"
     end
   end
 
@@ -19,8 +19,14 @@ class Dbxignore < Formula
   end
 
   def install
-    chmod 0755, "dbxignore"
-    bin.install "dbxignore"
+    # The release tarball is a PyInstaller onedir bundle: the dbxignore
+    # executable alongside an _internal/ dependency tree. Homebrew strips
+    # the single top-level directory on extract, so the staged files are
+    # the bundle contents directly. Place the whole tree under libexec and
+    # symlink the executable onto PATH.
+    libexec.install Dir["*"]
+    chmod 0755, libexec/"dbxignore"
+    bin.install_symlink libexec/"dbxignore"
   end
 
   def caveats
