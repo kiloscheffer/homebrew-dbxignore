@@ -2,19 +2,19 @@ class Dbxignore < Formula
   desc "Hierarchical .dropboxignore files for Dropbox"
   homepage "https://github.com/kiloscheffer/dbxignore"
   license "MIT"
-  version "1.0.5"
+  version "1.0.6"
 
   on_macos do
     on_arm do
-      url "https://github.com/kiloscheffer/dbxignore/releases/download/v1.0.5/dbxignore-macos-arm64.tar.gz"
-      sha256 "93a062fe7ec97ecbb56696f9418d49a27860ca9637f9d6faad56f86e6ffb5e91"
+      url "https://github.com/kiloscheffer/dbxignore/releases/download/v1.0.6/dbxignore-macos-arm64.tar.gz"
+      sha256 "f5a3593c7ed76450a12e91fdb0377e72aa03958b223b2e8a61ffcc4c575c43d5"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/kiloscheffer/dbxignore/releases/download/v1.0.5/dbxignore-linux-x86_64.tar.gz"
-      sha256 "e6723aeee491696e88c6bbe02d6481739793c7e8d424866cf6e4596a878160f2"
+      url "https://github.com/kiloscheffer/dbxignore/releases/download/v1.0.6/dbxignore-linux-x86_64.tar.gz"
+      sha256 "87196d615d525d16f2b31af27b6d97c122c2beee326db5764cfa801719da32bc"
     end
   end
 
@@ -42,6 +42,6 @@ class Dbxignore < Formula
   end
 
   test do
-    assert_match "1.0.5", shell_output("#{bin}/dbxignore --version")
+    assert_match "1.0.6", shell_output("#{bin}/dbxignore --version")
   end
 end
